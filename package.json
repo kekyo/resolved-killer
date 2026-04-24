@@ -1,0 +1,44 @@
+{
+  "name": "resolved-killer",
+  "version": "0.0.1",
+  "description": "Removes 'resolved' keys from package-lock.json",
+  "keywords": [
+    "npm",
+    "package-lock.json",
+    "resolved"
+  ],
+  "author": "Kouji Matsui (@kekyo@mi.kekyo.net)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kekyo/resolved-killer"
+  },
+  "homepage": "https://github.com/kekyo/resolved-killer#readme",
+  "readme": "README.md",
+  "type": "module",
+  "bin": {
+    "reskill": "./dist/index.mjs"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "images/resolved-killer-120.png"
+  ],
+  "scripts": {
+    "build": "vite build",
+    "test": "npm run build && vitest run",
+    "pack": "npm run build && screw-up pack --pack-destination artifacts/"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": ">=20.0.0",
+    "prettier-max": ">=1.16.0",
+    "screw-up": ">=1.33.0",
+    "typescript": ">=5.0.0",
+    "vite": ">=5.0.0",
+    "vitest": ">=1.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

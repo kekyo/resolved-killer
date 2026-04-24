@@ -1,0 +1,4 @@
+// resolved-killer - Removes 'resolved' keys from package-lock.json
+// Copyright (c) Kouji Matsui (@kekyo@mi.kekyo.net)
+// Under MIT.
+// https://github.com/kekyo/resolved-killer/
