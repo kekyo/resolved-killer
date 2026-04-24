@@ -4,6 +4,7 @@
 // Under MIT.
 // https://github.com/kekyo/resolved-killer/
 
+import { realpathSync } from 'fs';
 import { readFile, writeFile } from 'fs/promises';
 import { resolve } from 'path';
 import { fileURLToPath } from 'url';
@@ -313,10 +314,18 @@ export const runCli = async (
 
 const isDirectExecution = (): boolean => {
   const entryPath = process.argv[1];
-  return (
-    entryPath !== undefined &&
-    fileURLToPath(import.meta.url) === resolve(entryPath)
-  );
+  if (entryPath === undefined) {
+    return false;
+  }
+
+  try {
+    return (
+      realpathSync(fileURLToPath(import.meta.url)) ===
+      realpathSync(resolve(entryPath))
+    );
+  } catch {
+    return false;
+  }
 };
 
 if (isDirectExecution()) {
