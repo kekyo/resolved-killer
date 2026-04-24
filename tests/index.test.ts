@@ -10,6 +10,7 @@ import {
   readFile,
   rm,
   stat,
+  symlink,
   utimes,
   writeFile,
 } from 'fs/promises';
@@ -182,6 +183,33 @@ describe('CLI', () => {
       const { stdout, stderr } = await execFileAsync(
         process.execPath,
         [join(process.cwd(), 'dist/index.mjs'), '--help'],
+        {
+          cwd: workingDirectory,
+        }
+      );
+
+      expect(stdout).toContain('Usage: reskill [options] [package-lock.json]');
+      expect(stdout).toContain('-f, --force');
+      expect(stdout).toContain('-?, --help');
+      expect(stderr).toBe('');
+    } finally {
+      await rm(workingDirectory, {
+        recursive: true,
+        force: true,
+      });
+    }
+  });
+
+  it('shows usage when launched through a package bin symlink', async () => {
+    const workingDirectory = await mkdtemp(join(tmpdir(), 'resolved-killer-'));
+
+    try {
+      const packageBinPath = join(workingDirectory, 'reskill');
+      await symlink(join(process.cwd(), 'dist/index.mjs'), packageBinPath);
+
+      const { stdout, stderr } = await execFileAsync(
+        process.execPath,
+        [packageBinPath, '--help'],
         {
           cwd: workingDirectory,
         }
